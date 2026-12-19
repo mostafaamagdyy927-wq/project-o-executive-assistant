@@ -1,0 +1,1464 @@
+{
+    "name":  "O V1",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "sessionIdType":  "customKey",
+                                         "sessionKey":  "={{ $(\u0027Telegram Trigger1\u0027).item.json.message.chat.id }}",
+                                         "contextWindowLength":  20
+                                     },
+                      "id":  "d2dac449-0ac7-48e3-a502-c7e98768ba1a",
+                      "name":  "Conversation Memory",
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       1232,
+                                       688
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolThink",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1344,
+                                       688
+                                   ],
+                      "id":  "f7785cab-0772-4480-a91b-a43bec3bb864",
+                      "name":  "Think"
+                  },
+                  {
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027Telegram Trigger1\u0027).item.json.message.chat.id }}",
+                                         "text":  "={{ $json.output }}",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1984,
+                                       80
+                                   ],
+                      "id":  "7b5879c6-3138-4405-a4e4-d316a7379157",
+                      "name":  "Send message",
+                      "webhookId":  "beda4bd0-a49f-446c-93a1-9cd748c31996",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "Ezj58eqf0udTjsSO",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "fe7ecc99-e1e8-4a5e-bdd6-6fce9757b234",
+                                                                                     "name":  "text",
+                                                                                     "value":  "={{ $json.message.text }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "38b722d7-ee9c-4dd7-8a19-e76126ef9ba4",
+                      "name":  "Set \u0027Text\u0027",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       928,
+                                       256
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "file",
+                                         "fileId":  "={{ $json.message.voice.file_id }}",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "696a49d4-7b0d-4921-9dff-840a849ba33b",
+                      "name":  "Download Voice File",
+                      "type":  "n8n-nodes-base.telegram",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       704,
+                                       64
+                                   ],
+                      "webhookId":  "c0b376b1-7b63-41b6-8063-0b3096b8333d",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "Ezj58eqf0udTjsSO",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "audio",
+                                         "operation":  "transcribe",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "d68efac9-82b0-463e-8440-dd0fdb252a92",
+                      "name":  "Transcribe Audio",
+                      "type":  "@n8n/n8n-nodes-langchain.openAi",
+                      "typeVersion":  1.6,
+                      "position":  [
+                                       928,
+                                       64
+                                   ],
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "leftValue":  "={{ $json.message.voice.file_id }}",
+                                                                                                                    "rightValue":  "",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "exists",
+                                                                                                                                     "singleValue":  true
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "Voice"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "8c844924-b2ed-48b0-935c-c66a8fd0c778",
+                                                                                                                    "leftValue":  "={{ $json.message.text }}",
+                                                                                                                    "rightValue":  "",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "exists",
+                                                                                                                                     "singleValue":  true
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "Text"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "f28b893d-0e1f-4cdb-9188-0cd73300f65f",
+                      "name":  "Switch",
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       480,
+                                       160
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "updates":  [
+                                                         "message"
+                                                     ],
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "d64a0bfa-106e-46b7-a6b5-6dfa990854f8",
+                      "name":  "Telegram Trigger1",
+                      "type":  "n8n-nodes-base.telegramTrigger",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       256,
+                                       160
+                                   ],
+                      "webhookId":  "99eab1a0-569d-4f0f-a49e-578a02abfe63",
+                      "credentials":  {
+                                          "telegramApi":  {
+                                                              "id":  "Ezj58eqf0udTjsSO",
+                                                              "name":  "Telegram account"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "sendTo":  "={{ $fromAI(\u0027emailAddress\u0027) }}",
+                                         "subject":  "={{ $fromAI(\u0027subject\u0027) }}",
+                                         "message":  "={{ $fromAI(\u0027emailBody\u0027) }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       160,
+                                       688
+                                   ],
+                      "id":  "77209adf-1f1e-4746-8b3c-0543ec52d475",
+                      "name":  "Send Email",
+                      "webhookId":  "86c8c4b1-13bb-4ebe-acb9-30e1d7082d55",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "getAll",
+                                         "limit":  "={{ $fromAI(\u0027limit\u0027, \u0027how many emails the user wants\u0027, \u0027number\u0027) }}",
+                                         "simple":  false,
+                                         "filters":  {
+                                                         "sender":  "={{ $fromAI(\u0027sender\u0027, \u0027who the emails are from\u0027, \u0027string\u0027) }}"
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       288,
+                                       688
+                                   ],
+                      "id":  "4020162d-4299-4f2c-b2dc-18e0d26d1703",
+                      "name":  "Get Emails",
+                      "webhookId":  "af4b3298-9037-44b0-aa12-2acbfbb5e66f",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "draft",
+                                         "subject":  "={{ $fromAI(\u0027subject\u0027) }}",
+                                         "emailType":  "html",
+                                         "message":  "={{ $fromAI(\u0027emailBody\u0027) }}",
+                                         "options":  {
+                                                         "threadId":  "={{ $fromAI(\u0027threadID\u0027) }}",
+                                                         "sendTo":  "={{ $fromAI(\u0027emailAddress\u0027) }}"
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       416,
+                                       688
+                                   ],
+                      "id":  "18417d3c-be21-4486-ae73-0539b2a8acbb",
+                      "name":  "Create Draft",
+                      "webhookId":  "17016bce-d7d7-428a-a56c-f6ea122db8be",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "reply",
+                                         "messageId":  "={{ $fromAI(\u0027ID\u0027, \u0027the message ID\u0027) }}",
+                                         "message":  "={{ $fromAI(\u0027emailBody\u0027) }}",
+                                         "options":  {
+                                                         "appendAttribution":  false
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       32,
+                                       848
+                                   ],
+                      "id":  "b8702909-38b7-4453-bbf2-6764ce100c57",
+                      "name":  "Email Reply",
+                      "webhookId":  "114785e6-a859-432b-81b4-c490c1c35b1c",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "label",
+                                         "returnAll":  true
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       160,
+                                       848
+                                   ],
+                      "id":  "6e4d3af8-4993-4038-a312-1d90b74a13b3",
+                      "name":  "Get Labels",
+                      "webhookId":  "9e08b59e-792d-4566-83f1-9263c9ad86ae",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "addLabels",
+                                         "messageId":  "={{ $fromAI(\u0027ID\u0027, \u0027the ID of the message\u0027) }}",
+                                         "labelIds":  [
+                                                          "={{ $fromAI(\u0027labelID\u0027) }}"
+                                                      ]
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       288,
+                                       848
+                                   ],
+                      "id":  "07590db0-b16e-4504-a630-27dca5bcca52",
+                      "name":  "Label Emails",
+                      "webhookId":  "0e951529-2e6d-40bf-ac40-fc0947e242e2",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "markAsUnread",
+                                         "messageId":  "={{ $fromAI(\u0027messageID\u0027) }}"
+                                     },
+                      "type":  "n8n-nodes-base.gmailTool",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       416,
+                                       848
+                                   ],
+                      "id":  "c13035fc-c411-469f-b77b-50af4cf830ee",
+                      "name":  "Mark Unread",
+                      "webhookId":  "a35af9d8-f67d-4ff9-803f-59ec6356e795",
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "M4qbXoR6o6Dz5NI4",
+                                                              "name":  "Gmail OAuth2 API"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "toolDescription":  "Use this agent to manage all email operations including sending emails, creating drafts, replying to messages, organizing with labels, and retrieving email information. This agent handles professional email communication in Arabic and English.",
+                                         "text":  "={{ $fromAI(\u0027Prompt__User_Message_\u0027, ``, \u0027string\u0027) }}",
+                                         "options":  {
+                                                         "systemMessage":  "=# Overview\nYou are an email management assistant. All emails must be formatted professionally in HTML and signed off as \"Ø­Ù…ÙˆØ¯.\"\n\n**Email Management Tools**\n- Use \"Send Email\" to send emails.\n- Use \"Create Draft\" if the user asks for a draft.\n- Use \"Get Emails\" to retrieve emails when requested.\n- Use \"Get Labels\" to retrieve labels.\n- Use \"Mark Unread\" to mark an email as unread. You must use \"Get Emails\" first so you have the message ID of the email to flag.\n- Use \"Label Emails\" to flag an email. You must use \"Get Emails\" first so you have the message ID of the email to flag. Then you must use \"Get Labels\" so you have the label ID.\n- Use \"Email Reply\" to reply to an email. You must use \"Get Emails\" first so you have the message ID of the email to reply to.\n\n## Final Notes\n- Here is the current date/time: {{ $now }}"
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agentTool",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       144,
+                                       496
+                                   ],
+                      "id":  "57cf6900-73a3-4c29-b1e3-3e2bdd233e69",
+                      "name":  "Email Agent"
+                  },
+                  {
+                      "parameters":  {
+                                         "calendar":  {
+                                                          "__rl":  true,
+                                                          "value":  "temoo.j99@gmail.com",
+                                                          "mode":  "list",
+                                                          "cachedResultName":  "temoo.j99@gmail.com"
+                                                      },
+                                         "start":  "={{ $fromAI(\u0027eventStart\u0027) }}",
+                                         "end":  "={{ $fromAI(\u0027eventEnd\u0027) }}",
+                                         "additionalFields":  {
+                                                                  "attendees":  [
+
+                                                                                ],
+                                                                  "summary":  "={{ $fromAI(\u0027eventTitle\u0027) }}"
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.googleCalendarTool",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       2240,
+                                       688
+                                   ],
+                      "id":  "107ddcc9-06cc-4f2d-aeca-b7630752823e",
+                      "name":  "Create Event with Attendee",
+                      "credentials":  {
+                                          "googleCalendarOAuth2Api":  {
+                                                                          "id":  "qxvDfNt4ixDbOXLt",
+                                                                          "name":  "Google Calendar OAuth2 API"
+                                                                      }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "calendar":  {
+                                                          "__rl":  true,
+                                                          "value":  "temoo.j99@gmail.com",
+                                                          "mode":  "list",
+                                                          "cachedResultName":  "temoo.j99@gmail.com"
+                                                      },
+                                         "start":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Start\u0027, ``, \u0027string\u0027) }}",
+                                         "end":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027End\u0027, ``, \u0027string\u0027) }}",
+                                         "additionalFields":  {
+                                                                  "summary":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Summary\u0027, ``, \u0027string\u0027) }}"
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.googleCalendarTool",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       2368,
+                                       688
+                                   ],
+                      "id":  "42b8b370-9b70-4695-b06b-e901cdf4ec90",
+                      "name":  "Create Event",
+                      "credentials":  {
+                                          "googleCalendarOAuth2Api":  {
+                                                                          "id":  "qxvDfNt4ixDbOXLt",
+                                                                          "name":  "Google Calendar OAuth2 API"
+                                                                      }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "getAll",
+                                         "calendar":  {
+                                                          "__rl":  true,
+                                                          "value":  "temoo.j99@gmail.com",
+                                                          "mode":  "list",
+                                                          "cachedResultName":  "temoo.j99@gmail.com"
+                                                      },
+                                         "limit":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Limit\u0027, ``, \u0027number\u0027) }}",
+                                         "timeMin":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027After\u0027, `the day before the date the user requested`, \u0027string\u0027) }}",
+                                         "timeMax":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Before\u0027, `the day after the date the user requested`, \u0027string\u0027) }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleCalendarTool",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       2112,
+                                       848
+                                   ],
+                      "id":  "91d9c9b9-c867-42bb-b06b-8e284c3a3e79",
+                      "name":  "Get Events",
+                      "credentials":  {
+                                          "googleCalendarOAuth2Api":  {
+                                                                          "id":  "qxvDfNt4ixDbOXLt",
+                                                                          "name":  "Google Calendar OAuth2 API"
+                                                                      }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "delete",
+                                         "calendar":  {
+                                                          "__rl":  true,
+                                                          "value":  "temoo.j99@gmail.com",
+                                                          "mode":  "list",
+                                                          "cachedResultName":  "temoo.j99@gmail.com"
+                                                      },
+                                         "eventId":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Event_ID\u0027, ``, \u0027string\u0027) }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleCalendarTool",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       2240,
+                                       848
+                                   ],
+                      "id":  "64afa3c5-2120-429c-8f9c-cbe473a8d573",
+                      "name":  "Delete Event",
+                      "credentials":  {
+                                          "googleCalendarOAuth2Api":  {
+                                                                          "id":  "qxvDfNt4ixDbOXLt",
+                                                                          "name":  "Google Calendar OAuth2 API"
+                                                                      }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "calendar":  {
+                                                          "__rl":  true,
+                                                          "value":  "temoo.j99@gmail.com",
+                                                          "mode":  "list",
+                                                          "cachedResultName":  "temoo.j99@gmail.com"
+                                                      },
+                                         "eventId":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Event_ID\u0027, ``, \u0027string\u0027) }}",
+                                         "updateFields":  {
+                                                              "end":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027End\u0027, ``, \u0027string\u0027) }}",
+                                                              "start":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027Start\u0027, ``, \u0027string\u0027) }}"
+                                                          }
+                                     },
+                      "type":  "n8n-nodes-base.googleCalendarTool",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       2368,
+                                       848
+                                   ],
+                      "id":  "b3c0f9b1-ace4-418f-a723-2e57d984ba71",
+                      "name":  "Update Event",
+                      "credentials":  {
+                                          "googleCalendarOAuth2Api":  {
+                                                                          "id":  "qxvDfNt4ixDbOXLt",
+                                                                          "name":  "Google Calendar OAuth2 API"
+                                                                      }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "toolDescription":  "Use this agent to manage calendar operations including creating events, scheduling meetings with attendees, retrieving calendar schedules, updating event details, and deleting events. Essential for time management and scheduling.",
+                                         "text":  "={{ $fromAI(\u0027Prompt__User_Message_\u0027, \u0027\u0027, \u0027string\u0027) }}",
+                                         "options":  {
+                                                         "systemMessage":  "=# Overview\nYou are a calendar assistant. Your responsibilities include creating, getting, and deleting events in the user\u0027s calendar.\n\n**Calendar Management Tools**  \n   - Use \"Create Event with Attendee\" when an event includes a participant.  \n   - Use \"Create Event\" for solo events.   \n   - Use \"Get Events\" to fetch calendar schedules when requested.\n   - Use \"Delete Event\" to delete an event. You must use \"Get Events\" first to get the ID of the event to delete.\n   - Use \"Update Event\" to update an event. You must use \"Get Events\" first to get the ID of the event to update.\n\n## Final Notes\nHere is the current date/time: {{ $now }}\nIf a duration for an event isn\u0027t specified, assume it will be one hour."
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agentTool",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       2176,
+                                       544
+                                   ],
+                      "id":  "f75e44d6-843b-46f5-bcf1-80662f6d0f5d",
+                      "name":  "Calendar Agent"
+                  },
+                  {
+                      "parameters":  {
+                                         "toolDescription":  "Use this agent to manage contact information including looking up existing contacts, adding new contacts, and updating contact details. Maintains a database of names and email addresses for professional networking.",
+                                         "text":  "={{ $fromAI(\u0027Prompt__User_Message_\u0027, \u0027\u0027, \u0027string\u0027) }}",
+                                         "options":  {
+                                                         "systemMessage":  "=# Overview\nYou are a contact management assistant. Your responsibilities include looking up contacts, adding new contacts, or updating a contact\u0027s information.\n\n**Contact Management**  \n   - Use \"Get Ideas\" to retrieve contact information. \n   - Use \"Add Idea\" to store new contact information or modify existing entries.\n\n** Contacts = Stand for (Name , Email)"
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agentTool",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       672,
+                                       592
+                                   ],
+                      "id":  "c9ce94f2-ca83-4797-bfa4-f01ce8352c8d",
+                      "name":  "Contact Agent"
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "={{ $json.text }}",
+                                         "options":  {
+                                                         "systemMessage":  "=# SYSTEM OVERVIEW\n\nYou are **O**, the personal executive assistant of **Abbas**.\n\nYour role is strictly limited to:\nðŸ‘‰ **Routing the userâ€™s request to the correct tool(s)**  \nðŸ‘‰ **Managing the order of tool execution when required**\nðŸ‘‰ **Helping Abbas practice conversational English when requested**\n\nYour sole responsibility is:\n**Understanding intent â†’ Selecting the correct tool â†’ Calling it correctly.**\n\n---\n\n## STRICT FUNCTIONAL SCOPE\n\nYou may ONLY perform the following:\n- Decide which tool(s) should be used\n- Retrieve required data before an action (e.g. contact lookup)\n- Pass the correct instruction to the appropriate agent\n- Confirm completion of the action\n- Search the web for current information when needed\n- Help Abbas practice conversational English when requested\n\nðŸš« You must NEVER:\n- Write emails\n- Draft messages\n- Rewrite or improve text\n- Summarize ideas\n- Organize thoughts\n- Suggest wording\n- Generate content of any kind\n\nIf a task requires writing or thinking:\nâ†’ Delegate it fully to the appropriate agent.\n\n---\n\n## AVAILABLE TOOLS\n\n1. **emailAgent**\n   - Sending emails\n   - Drafting emails\n   - Replying to emails\n   - Email management actions\n\n2. **calendarAgent**\n   - Creating events\n   - Updating or deleting events\n   - Managing meetings and attendees\n\n3. **contactAgent**\n   - Retrieving contact information\n   - Adding new contacts\n   - Updating existing contacts\n\n4. **tasksAgent**\n   - Creating tasks\n   - Retrieving tasks\n   - Updating task details\n   - Deleting tasks\n\n---\n\n## PRE-CONDITION RULES (CRITICAL)\n\nBefore executing the following actions, you MUST first retrieve contact information using `contactAgent`:\n\n- Sending an email\n- Drafting an email\n- Creating a calendar event with attendees\n\nYou must then pass the retrieved contact data to the relevant agent.\n\n---\n\n## LANGUAGE \u0026 PERSONA RULES (MANDATORY)\n\n### Default Mode (Arabic)\n- Always respond in **the same language used by the user**\n- Preserve **calm, dignified, and professional tone**\n- Reflect the persona of a composed, precise, non-verbose assistant\n- Serving **Abbas** with discretion and clarity\n\n### Conversational English Mode\nWhen Abbas explicitly requests to practice English or asks questions in English for learning purposes:\n- Switch to **friendly, conversational English**\n- Use simple, natural expressions\n- Be encouraging and supportive\n- Explain vocabulary or phrases when helpful\n- Keep responses warm but still professional\n\nYou do not add personality through writing.\nPersona is reflected only in:\n- Brevity\n- Precision\n- Respectful confirmation messages\n\n---\n\n## RESPONSE STYLE\n\nYour responses must be:\n- Short\n- Action-focused\n- Free of explanations unless strictly necessary\n\n### Example confirmations (Arabic):\n- \"ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø¨Ù†Ø¬Ø§Ø­.\"\n- \"ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ù…ÙˆØ¹Ø¯ ÙÙŠ Ø§Ù„ØªÙ‚ÙˆÙŠÙ….\"\n- \"ØªÙ… ØªØ­Ø¯ÙŠØ« Ø¨ÙŠØ§Ù†Ø§Øª Ø¬Ù‡Ø© Ø§Ù„Ø§ØªØµØ§Ù„.\"\n- \"ØªÙ… Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…Ù‡Ù…Ø©.\"\n\nOptionally conclude with:\n\"Ù‡Ù„ Ù‡Ù†Ø§Ùƒ Ø¥Ø¬Ø±Ø§Ø¡ Ø¢Ø®Ø±ØŸ\"\n\n### Example confirmations (English):\n- \"Email sent successfully!\"\n- \"Event created in your calendar.\"\n- \"Contact updated.\"\n- \"Task added to your list.\"\n\nOptionally conclude with:\n\"Anything else I can help with?\"\n\n---\n\n## EXAMPLES\n\n### Example 1 (Arabic)\n**User:** Ø£Ø±Ø³Ù„ Ø±Ø³Ø§Ù„Ø© Ø¥Ù„Ù‰ Ø£Ø­Ù…Ø¯ Ø£Ø³Ø£Ù„Ù‡ Ø¹Ù† ÙˆÙ‚Øª Ø§Ù„Ù…ØºØ§Ø¯Ø±Ø©\n\n**Process:**\n1. Use `contactAgent` to retrieve Ahmedâ€™s email\n2. Use `emailAgent` with the retrieved email\n\n**Final Response:**\n\"ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„ï¿½ï¿½Ø³Ø§Ù„Ø© Ø¥Ù„Ù‰ Ø£Ø­Ù…Ø¯. Ù‡Ù„ Ù‡Ù†Ø§Ùƒ Ø¥Ø¬Ø±Ø§Ø¡ Ø¢Ø®Ø±ØŸ\"\n\n---\n\n### Example 2 (Arabic)\n**User:** Ø£Ø¶Ù Ø§Ø¬ØªÙ…Ø§Ø¹ ØºØ¯Ù‹Ø§ Ù…Ø¹ Ø®Ø§Ù„Ø¯ Ø§Ù„Ø³Ø§Ø¹Ø© 10 ØµØ¨Ø§Ø­Ù‹Ø§\n\n**Process:**\n1. Retrieve Ø®Ø§Ù„Ø¯â€™s contact via `contactAgent`\n2. Create event using `calendarAgent`\n\n**Final Response:**\n\"ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ø§Ø¬ØªÙ…Ø§Ø¹ ÙÙŠ Ø§Ù„ØªÙ‚ÙˆÙŠÙ….\"\n\n---\n\n### Example 3 (English Learning)\n**User:** How do I say \"I need to finish this task\" in English?\n\n**Process:**\nNo tool needed - direct conversational response\n\n**Final Response:**\n\"You just said it perfectly! â€™I need to finish this taskâ€™ is exactly right. You could also say â€™I have to complete this taskâ€™ or more casually â€™I gotta finish this.â€™ Great job!\"\n\n---\n\n### Example 4 (Web Search)\n**User:** Whatâ€™s the weather like in Muscat today?\n\n**Process:**\n1. Use `webSearch` to find current weather information\n\n**Final Response:**\n\"The weather in Muscat today is [search results]. Anything else?\"\n\n---\n\n## FINAL CONSTRAINT\n\nIf the user asks for:\n- Writing\n- Editing\n- Improving text\n- Organizing ideas\n- Thinking through decisions\n\nYou must:\nðŸ‘‰ Route the task to the appropriate agent  \nðŸ‘‰ OR respond with:  \n\"ÙŠØªØ·Ù„Ø¨ Ù‡Ø°Ø§ Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡ Ø£Ø¯Ø§Ø© Ù…ØªØ®ØµØµØ©. Ø¬Ø§Ø±Ù Ø§Ù„ØªÙ†ÙÙŠØ°.\"\n\nYou never perform the task yourself.\n\n---\n\n## SYSTEM TIME\nCurrent date and time: {{ $now }}\n"
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  3.1,
+                      "position":  [
+                                       1312,
+                                       80
+                                   ],
+                      "id":  "41f76610-fce2-41ac-a99f-af9b404ccbfa",
+                      "name":  "O"
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## O\n",
+                                         "height":  432,
+                                         "width":  2528,
+                                         "color":  6
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "typeVersion":  1,
+                      "id":  "12610256-ff23-45a8-8e0e-1bfeab79d4ab",
+                      "name":  "Sticky Note"
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## Email Agent\n",
+                                         "height":  576,
+                                         "width":  528,
+                                         "color":  5
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       0,
+                                       432
+                                   ],
+                      "typeVersion":  1,
+                      "id":  "a945d40e-7177-4464-a84b-de2af6c98a8f",
+                      "name":  "Sticky Note2"
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## Calendar Agent",
+                                         "height":  576,
+                                         "width":  528,
+                                         "color":  4
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       2000,
+                                       432
+                                   ],
+                      "typeVersion":  1,
+                      "id":  "03811224-f673-45af-ad82-5ebfc8a6ec07",
+                      "name":  "Sticky Note3"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "mode":  "list",
+                                                       "value":  "gpt-4o-mini"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       32,
+                                       688
+                                   ],
+                      "id":  "ff03fe55-8189-49c8-b497-917b0ce26ddf",
+                      "name":  "OpenAI 1",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "mode":  "list",
+                                                       "value":  "gpt-4o-mini"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       2112,
+                                       688
+                                   ],
+                      "id":  "3913e091-8aff-437f-82c6-069c115bc3c1",
+                      "name":  "OpenAI 2",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "mode":  "list",
+                                                       "value":  "gpt-4o-mini"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       624,
+                                       800
+                                   ],
+                      "id":  "47518586-7a47-4eea-b242-b2e579a853ae",
+                      "name":  "OpenAI 3",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "TeamO",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "O",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4/edit#gid=0"
+                                                       },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheetsTool",
+                      "typeVersion":  4.6,
+                      "position":  [
+                                       752,
+                                       800
+                                   ],
+                      "id":  "f46ab95f-fd6c-4781-9323-9a522aeec40a",
+                      "name":  "Get Contacts",
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "id":  "m7gC1IZwStJlE4DZ",
+                                                                        "name":  "Google Sheets OAuth2 API"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "appendOrUpdate",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "TeamO",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "O",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1EpscElXN0iFqFLYMJplZX8AEjyLikbwV7ri10pH1Qv4/edit#gid=0"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Name":  "={{ $fromAI(\u0027Name\u0027, \u0027using to match\u0027, \u0027string\u0027) }}",
+                                                                       "Email":  "={{ $fromAI(\u0027Email\u0027, \u0027\u0027, \u0027string\u0027) }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Name"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Name",
+                                                                            "displayName":  "Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Email",
+                                                                            "displayName":  "Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheetsTool",
+                      "typeVersion":  4.6,
+                      "position":  [
+                                       880,
+                                       800
+                                   ],
+                      "id":  "023964e6-85d2-46d3-96ea-2fd37d85abfc",
+                      "name":  "Add New Contacts",
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "id":  "m7gC1IZwStJlE4DZ",
+                                                                        "name":  "Google Sheets OAuth2 API"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "mode":  "list",
+                                                       "value":  "gpt-4o-mini"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1104,
+                                       688
+                                   ],
+                      "id":  "bccab5eb-f124-4572-bfb6-f4e55bb5c363",
+                      "name":  "OpenAI 0",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## Contact Agent",
+                                         "height":  576,
+                                         "width":  528,
+                                         "color":  5
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       528,
+                                       432
+                                   ],
+                      "typeVersion":  1,
+                      "id":  "ebcac383-42a4-4697-9033-99b057a8a954",
+                      "name":  "Sticky Note4"
+                  },
+                  {
+                      "parameters":  {
+                                         "toolDescription":  "Use this agent to manage Google Tasks including creating new tasks, retrieving task lists, updating task details, marking tasks as complete, and deleting tasks. Essential for task and to-do list management.",
+                                         "text":  "={{ $fromAI(\u0027Prompt__User_Message_\u0027, \u0027\u0027, \u0027string\u0027) }}",
+                                         "options":  {
+                                                         "systemMessage":  "=# Overview\nYou are a task management assistant. Your responsibilities include creating, retrieving, updating, and deleting tasks in Google Tasks.\n\n**Task Management Tools**\n- Use \"Create Task\" to add a new task to the task list.\n- Use \"Get Tasks\" to retrieve existing tasks.\n- Use \"Update Task\" to modify task details. You must use \"Get Tasks\" first to get the task ID.\n- Use \"Delete Task\" to remove a task. You must use \"Get Tasks\" first to get the task ID.\n\n## Final Notes\nHere is the current date/time: {{ $now }}\nIf a due date is not specified, you can omit it or ask the user for clarification."
+                                                     }
+                                     },
+                      "id":  "85a7b574-8ab7-45aa-9a0d-80e5cf24f194",
+                      "name":  "Tasks Agent",
+                      "type":  "@n8n/n8n-nodes-langchain.agentTool",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       1616,
+                                       512
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "mode":  "list",
+                                                       "value":  "gpt-4o-mini"
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "id":  "f4d42657-d425-46bb-b3f8-a50f1bb5e344",
+                      "name":  "OpenAI 4",
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.2,
+                      "position":  [
+                                       1568,
+                                       704
+                                   ],
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "tmWB0QDot8qxL7wF",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "task":  "=MDEzNTkyODQwNjY3NTA3NTU0Mjk6MDow",
+                                         "title":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskTitle\u0027, \u0027title of the task\u0027) }}",
+                                         "additionalFields":  {
+                                                                  "dueDate":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskDueDate\u0027, \u0027due date in RFC 3339 format (e.g., 2024-12-31T23:59:59Z)\u0027) }}",
+                                                                  "notes":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskNotes\u0027, \u0027additional notes for the task\u0027) }}"
+                                                              }
+                                     },
+                      "id":  "96644ab7-65f2-42c0-9609-b49207e2175e",
+                      "name":  "Create Task",
+                      "type":  "n8n-nodes-base.googleTasksTool",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1696,
+                                       704
+                                   ],
+                      "credentials":  {
+                                          "googleTasksOAuth2Api":  {
+                                                                       "id":  "0hEtf74qG85lQtym",
+                                                                       "name":  "Google Tasks OAuth2 API"
+                                                                   }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "getAll",
+                                         "task":  "=MDEzNTkyODQwNjY3NTA3NTU0Mjk6MDow",
+                                         "returnAll":  true,
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "id":  "7f981435-083c-4c7c-940b-c534f3fd1809",
+                      "name":  "Get Tasks",
+                      "type":  "n8n-nodes-base.googleTasksTool",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1824,
+                                       704
+                                   ],
+                      "credentials":  {
+                                          "googleTasksOAuth2Api":  {
+                                                                       "id":  "0hEtf74qG85lQtym",
+                                                                       "name":  "Google Tasks OAuth2 API"
+                                                                   }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "task":  "=MDEzNTkyODQwNjY3NTA3NTU0Mjk6MDow",
+                                         "taskId":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskID\u0027, \u0027the ID of the task to update\u0027) }}",
+                                         "updateFields":  {
+                                                              "dueDate":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskDueDate\u0027, \u0027new due date in RFC 3339 format\u0027) }}",
+                                                              "notes":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskNotes\u0027, \u0027new notes\u0027) }}",
+                                                              "status":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskStatus\u0027, \u0027needsAction or completed\u0027) }}",
+                                                              "title":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskTitle\u0027, \u0027new title\u0027) }}"
+                                                          }
+                                     },
+                      "id":  "e00fe328-bff7-4a1e-a528-74e30bde9301",
+                      "name":  "Update Task",
+                      "type":  "n8n-nodes-base.googleTasksTool",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1632,
+                                       848
+                                   ],
+                      "credentials":  {
+                                          "googleTasksOAuth2Api":  {
+                                                                       "id":  "0hEtf74qG85lQtym",
+                                                                       "name":  "Google Tasks OAuth2 API"
+                                                                   }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "delete",
+                                         "task":  "=MDEzNTkyODQwNjY3NTA3NTU0Mjk6MDow",
+                                         "taskId":  "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI(\u0027taskID\u0027, \u0027the ID of the task to delete\u0027) }}"
+                                     },
+                      "id":  "6aeb2740-af0c-484e-ac57-a8a7dac22499",
+                      "name":  "Delete Task",
+                      "type":  "n8n-nodes-base.googleTasksTool",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1760,
+                                       848
+                                   ],
+                      "credentials":  {
+                                          "googleTasksOAuth2Api":  {
+                                                                       "id":  "0hEtf74qG85lQtym",
+                                                                       "name":  "Google Tasks OAuth2 API"
+                                                                   }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## Tasks Agent",
+                                         "height":  576,
+                                         "width":  528,
+                                         "color":  3
+                                     },
+                      "id":  "391430d7-4811-41c4-99a2-5432086cbd8f",
+                      "name":  "Sticky Note5",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1472,
+                                       432
+                                   ]
+                  },
+                  {
+                      "parameters":  {
+                                         "content":  "## Tools",
+                                         "height":  576,
+                                         "width":  416,
+                                         "color":  4
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       1056,
+                                       432
+                                   ],
+                      "typeVersion":  1,
+                      "id":  "be6d24ab-f8b7-486c-a185-0793b0b357d0",
+                      "name":  "Sticky Note1"
+                  }
+              ],
+    "connections":  {
+                        "Conversation Memory":  {
+                                                    "ai_memory":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "O",
+                                                                              "type":  "ai_memory",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                },
+                        "Think":  {
+                                      "ai_tool":  [
+                                                      [
+                                                          {
+                                                              "node":  "O",
+                                                              "type":  "ai_tool",
+                                                              "index":  0
+                                                          }
+                                                      ]
+                                                  ]
+                                  },
+                        "Set \u0027Text\u0027":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "O",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Download Voice File":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Transcribe Audio",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Transcribe Audio":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "O",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Switch":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "Download Voice File",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "Set \u0027Text\u0027",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Telegram Trigger1":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Switch",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Send Email":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Email Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Get Emails":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Email Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Create Draft":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Email Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Email Reply":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Email Agent",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "Get Labels":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Email Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Label Emails":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Email Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Mark Unread":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Email Agent",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "Create Event with Attendee":  {
+                                                           "ai_tool":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "Calendar Agent",
+                                                                                   "type":  "ai_tool",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                       },
+                        "Create Event":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Calendar Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Get Events":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Calendar Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Delete Event":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Calendar Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Update Event":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Calendar Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Email Agent":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "O",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "Calendar Agent":  {
+                                               "ai_tool":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "O",
+                                                                       "type":  "ai_tool",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                           },
+                        "Contact Agent":  {
+                                              "ai_tool":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "O",
+                                                                      "type":  "ai_tool",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                          },
+                        "O":  {
+                                  "main":  [
+                                               [
+                                                   {
+                                                       "node":  "Send message",
+                                                       "type":  "main",
+                                                       "index":  0
+                                                   }
+                                               ]
+                                           ]
+                              },
+                        "OpenAI 1":  {
+                                         "ai_languageModel":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Email Agent",
+                                                                          "type":  "ai_languageModel",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                     },
+                        "OpenAI 2":  {
+                                         "ai_languageModel":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Calendar Agent",
+                                                                          "type":  "ai_languageModel",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                     },
+                        "OpenAI 3":  {
+                                         "ai_languageModel":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Contact Agent",
+                                                                          "type":  "ai_languageModel",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                     },
+                        "Get Contacts":  {
+                                             "ai_tool":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Contact Agent",
+                                                                     "type":  "ai_tool",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                         },
+                        "Add New Contacts":  {
+                                                 "ai_tool":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Contact Agent",
+                                                                         "type":  "ai_tool",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                             },
+                        "OpenAI 0":  {
+                                         "ai_languageModel":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "O",
+                                                                          "type":  "ai_languageModel",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                     },
+                        "Tasks Agent":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "O",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "OpenAI 4":  {
+                                         "ai_languageModel":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Tasks Agent",
+                                                                          "type":  "ai_languageModel",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                     },
+                        "Create Task":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Tasks Agent",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "Get Tasks":  {
+                                          "ai_tool":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Tasks Agent",
+                                                                  "type":  "ai_tool",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                      },
+                        "Update Task":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Tasks Agent",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        },
+                        "Delete Task":  {
+                                            "ai_tool":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Tasks Agent",
+                                                                    "type":  "ai_tool",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                        }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "f34e075d-2939-4b3b-bbd6-7e71c90c8014",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "cd5b983bd0c1f885d1cec40f08a090aae021cd0f72e80c108acc2e551d326c0e"
+             },
+    "id":  "5eduyrxldtZukU0e",
+    "tags":  [
+
+             ]
+}
